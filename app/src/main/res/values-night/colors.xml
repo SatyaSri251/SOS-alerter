@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="panic_red">#EF3B4B</color>
+    <color name="panic_red_dark">#991B1B</color>
+    <color name="panic_red_light">#FF6B78</color>
+    <color name="panic_glow">#7F1D1D</color>
+
+    <color name="midnight_dark">#0B0F19</color>
+    <color name="midnight_blue">#0F172A</color>
+    <color name="card_bg">#161F30</color>
+    <color name="soft_red_bg">#2A1519</color>
+    <color name="soft_blue_bg">#14233F</color>
+    <color name="soft_green_bg">#12301F</color>
+    <color name="soft_amber_bg">#33270F</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="glass_white">#1AFFFFFF</color>
+    <color name="glass_border">#2C3B54</color>
+
+    <color name="accent_blue">#60A5FA</color>
+    <color name="accent_green">#34D399</color>
+    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_blue_light">#14233F</color>
+
+    <color name="m3_primary">#FF5B60</color>
+    <color name="m3_primary_container">#3E1012</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_on_primary_container">#FFDAD7</color>
+    <color name="m3_surface">#161F30</color>
+    <color name="m3_on_surface">#F8FAFC</color>
+    <color name="m3_surface_variant">#222D42</color>
+    <color name="m3_on_surface_variant">#94A3B8</color>
+    <color name="m3_outline">#414856</color>
+</resources>

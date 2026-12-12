@@ -13,7 +13,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Safer Route Advisor"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold"/>
         <TextView
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Suggested public-safety destinations"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"/>
         <com.google.android.material.button.MaterialButton

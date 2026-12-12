@@ -1,5 +1,8 @@
 package org.sosalerter.app.service;
 
+import org.sosalerter.app.safety.SafetyPrefs;
+import org.sosalerter.app.safety.SmsHelper;
+
 import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -233,6 +236,12 @@ public class EmergencyService extends Service implements SensorEventListener {
      * during normal app usage.
      */
     @SuppressLint("MissingPermission")
+    private String voicePhrase() {
+        String ph = sessionManager == null ? "help me" : sessionManager.getVoicePhrase();
+        if (ph == null || ph.trim().isEmpty()) ph = "help me";
+        return ph.trim().toLowerCase();
+    }
+
     public void startRiskMonitoring() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
                 != PackageManager.PERMISSION_GRANTED
@@ -1058,7 +1067,7 @@ public class EmergencyService extends Service implements SensorEventListener {
                                         match
                                                 .toLowerCase()
                                                 .contains(
-                                                        "help me"
+                                                        voicePhrase()
                                                 )
                                 ) {
 
@@ -1104,7 +1113,7 @@ public class EmergencyService extends Service implements SensorEventListener {
                                         match
                                                 .toLowerCase()
                                                 .contains(
-                                                        "help me"
+                                                        voicePhrase()
                                                 )
                                 ) {
 
@@ -2536,6 +2545,13 @@ public class EmergencyService extends Service implements SensorEventListener {
 
             for (Contact c : contacts) {
 
+                if (!SafetyPrefs.allows(
+                        EmergencyService.this,
+                        c.getId(),
+                        SafetyPrefs.PERM_SOS)) {
+                    continue;
+                }
+
                 final String phone =
                         c.getPhoneNumber();
 
@@ -2668,6 +2684,12 @@ public class EmergencyService extends Service implements SensorEventListener {
                                     "SENT"
                             );
 
+                            SmsHelper.promote(
+                                    EmergencyService.this,
+                                    phoneNumber,
+                                    "SENT"
+                            );
+
                             Toast.makeText(
                                     EmergencyService.this,
                                     "Emergency Alerts Sent Successfully",
@@ -2690,6 +2712,14 @@ public class EmergencyService extends Service implements SensorEventListener {
                                             +
                                             resultCode
                             );
+
+                            if (attempt >= 3) {
+                                SafetyPrefs.setResponse(
+                                        EmergencyService.this,
+                                        phoneNumber,
+                                        "FAILED"
+                                );
+                            }
 
                             if (attempt < 3) {
 
@@ -2760,12 +2790,24 @@ public class EmergencyService extends Service implements SensorEventListener {
                 }
             }
 
+            ArrayList<PendingIntent> deliveryIntents =
+                    new ArrayList<>();
+
+            for (int i = 0; i < parts.size(); i++) {
+                deliveryIntents.add(
+                        i == parts.size() - 1
+                                ? SmsHelper.deliveredIntent(
+                                        this, phoneNumber, message, "SOS")
+                                : null
+                );
+            }
+
             smsManager.sendMultipartTextMessage(
                     phoneNumber,
                     null,
                     parts,
                     sentIntents,
-                    null
+                    deliveryIntents
             );
 
         } catch (Exception e) {

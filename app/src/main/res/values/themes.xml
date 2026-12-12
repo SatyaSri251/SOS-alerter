@@ -9,17 +9,28 @@
         <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
         <item name="colorOutline">@color/m3_outline</item>
-
-        <item name="android:statusBarColor">@color/midnight_blue</item>
-        <item name="android:navigationBarColor">@color/midnight_dark</item>
+        <item name="android:statusBarColor">@color/midnight_dark</item>
+        <item name="android:navigationBarColor">@color/midnight_blue</item>
         <item name="android:windowBackground">@color/midnight_dark</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
     </style>
 
     <style name="Theme.SosAlerter.About" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/m3_primary</item>
-        <item name="android:statusBarColor">@color/midnight_blue</item>
-        <item name="android:navigationBarColor">@color/midnight_dark</item>
         <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="android:statusBarColor">@color/midnight_dark</item>
+        <item name="android:navigationBarColor">@color/midnight_blue</item>
         <item name="android:windowBackground">@color/midnight_dark</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+
+    <!-- Full-screen dark call UI (fake call / prompts) -->
+    <style name="Theme.SosAlerter.Call" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#0B1220</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

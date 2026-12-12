@@ -195,4 +195,15 @@ public class SessionManager {
     public boolean isLoudMode() {
         return prefs.getBoolean(KEY_LOUD_MODE, true);
     }
+
+    private static final String KEY_VOICE_PHRASE = "voicePhrase";
+
+    public void saveVoicePhrase(String phrase) {
+        editor.putString(KEY_VOICE_PHRASE, phrase);
+        editor.apply();
+    }
+
+    public String getVoicePhrase() {
+        return prefs.getString(KEY_VOICE_PHRASE, "help me");
+    }
 }

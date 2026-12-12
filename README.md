@@ -103,3 +103,27 @@ This repository retains the license supplied with the original project. Preserve
 
 ## Reference alignment
 
+
+
+---
+
+## SafeLine 2.0 (UI redesign + new safety features)
+
+Open this folder in **Android Studio** (Koala / Ladybug or newer, JDK 21), let Gradle sync, press **Run**.
+`local.properties` already points at the SDK path used on the original machine; if yours differs, Android Studio rewrites it automatically.
+
+### What changed
+* **New SafeLine UI** – light theme (red/white), animated press-and-hold SOS button (3 s hold ring, ripples, haptics, countdown), live dashboard, quick-dial tiles, dark mode, English + Telugu.
+* **Live Journey** – destination + ETA, SMS location updates to contacts, arrival message, overdue alert, route-deviation prompt.
+* **Safety Check-in timer** – 5/15/30/60 min, "Are you safe?" full-screen prompt, 60 s grace, extend or alert contacts.
+* **Fake call** – scheduled realistic incoming call (name, number, delay, ringtone).
+* **Trusted contacts** – primary/secondary, per-contact permissions (SOS / Journey / Check-in), test message, response status.
+* **Offline emergency mode** – siren, torch/strobe, local contacts, queued alerts that auto-send when a network returns.
+* **Safety zones map** – safe places, user-reported unsafe areas with timestamps, nearby police/hospitals.
+* **Evidence vault** – play / share / delete SOS recordings and photos.
+* **Timeline** – SOS history + safety events, with search.
+* **Smart suggestions** – GPS off, low battery, offline, night-time, unsafe-area, queued alerts...
+* Configurable voice command phrase, message presets, live SMS delivery status per contact.
+
+### New permissions
+`ACCESS_NETWORK_STATE` (Online/Offline indicator), `USE_FULL_SCREEN_INTENT`, `SCHEDULE_EXACT_ALARM` (fake call timing), `RECEIVE_SMS` (optional: detect a contact's reply).

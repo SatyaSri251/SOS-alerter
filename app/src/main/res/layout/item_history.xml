@@ -53,7 +53,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Emergency Alert"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -108,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/white"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -160,7 +160,7 @@
                             android:paddingBottom="6dp"
                             android:gravity="center"
                             android:text="Front Cam"
-                            android:textColor="@color/white"
+                            android:textColor="@color/text_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </FrameLayout>
@@ -197,7 +197,7 @@
                             android:paddingBottom="6dp"
                             android:gravity="center"
                             android:text="Rear Cam"
-                            android:textColor="@color/white"
+                            android:textColor="@color/text_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </FrameLayout>
@@ -258,7 +258,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:text="Listen to Audio Log"
-                        android:textColor="@color/white"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>

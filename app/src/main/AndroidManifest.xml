@@ -3,9 +3,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission
-    android:name="android.permission.ACCESS_NETWORK_STATE"
-    tools:node="remove" />
+    <!-- Lets the live dashboard show Online / Offline status (no data is sent anywhere) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- SafeLine features: check-in / journey timers, fake call, optional reply detection -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
 
     <!-- SMS Permissions -->
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -40,9 +44,10 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_guardian"
-        android:label="SOS Alerter - AI Safety"
-        android:roundIcon="@drawable/ic_guardian"
+        android:name=".SafeLineApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SosAlerter">
         <activity
@@ -67,6 +72,43 @@
         <activity android:name=".SafetyDiaryActivity" />
         <activity android:name=".AskAiActivity" />
         <activity android:name=".FakeCallActivity" />
+        <activity
+            android:name=".FakeCallRingingActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:theme="@style/Theme.SosAlerter.Call" />
+        <activity android:name=".JourneyActivity" />
+        <activity android:name=".CheckInActivity" />
+        <activity android:name=".ContactsActivity" />
+        <activity android:name=".OfflineModeActivity" />
+        <activity android:name=".SafetyZonesActivity" />
+        <activity android:name=".EvidenceActivity" />
+        <activity
+            android:name=".SafetyPromptActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SosAlerter.Call" />
+
+        <receiver
+            android:name=".FakeCallReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".safety.SmsStatusReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".safety.IncomingSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".safety.SafetyMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
         <activity android:name=".SafeRouteActivity" />
         <activity android:name=".AdminDashboardActivity" />
 
